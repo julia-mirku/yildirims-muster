@@ -197,7 +197,7 @@ h2{font-family:var(--f-d);font-weight:400;font-size:clamp(31px,3.7vw,46px);line-
 .card .txt .men{margin-top:auto}
 .card .txt p{margin-bottom:14px}
 .card:nth-child(2){--d:.18s}.card:nth-child(3){--d:.36s}
-/* Istanbul Bistro – Illustrationen der drei Karten (brot.svg / spiess.svg / pide.svg)
+/* Illustrationen der drei Karten
    Schichten: .ln Kontur (pathLength=1) · .fl Flächen · .dt Details · .st Dampf
    Zustände kommen von der Seite: .cards.in → einmal zeichnen, .cards.settled → Ruhe + Hover,
    html.still / prefers-reduced-motion → sofort Endzustand. */
@@ -1041,6 +1041,9 @@ In europe . The hot sauce is perfect , excellent service and worth every penny .
       links.forEach(function(a,i){ a.classList.toggle('cur',i===cur); if(i===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); }
     window.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(spy)} },{passive:true}); spy();
   })();
+  // ---- Tüten-Reihe: schräges Wischen auf dem Touchpad bleibt nicht in der Reihe hängen – der senkrechte Anteil scrollt die Seite
+  (function(){var tt=$('tueten');if(!tt)return;tt.addEventListener('wheel',function(e){if(e.ctrlKey)return;var dx=e.deltaX,dy=e.deltaY;if(e.deltaMode===1){dx*=16;dy*=16}
+    if(Math.abs(dy)>Math.abs(dx)){e.preventDefault();window.scrollBy({top:dy,left:0,behavior:'instant'});if(dx)tt.scrollLeft+=dx}},{passive:false})})();
   // ---- Adresse kopieren
   var cp=$('copy');
   cp.addEventListener('click',function(){
