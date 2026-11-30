@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" translate="no" class="notranslate">
+<html lang="de" translate="no" class="notranslate neu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -564,14 +564,12 @@ button,.btn,.callbtn,.mtab,.rb,.mtab,button.rb,.daybtn,.sbtn,.men,.nav a,.brand,
 html :focus:not(:focus-visible){outline:none}
 
 /* ===== NEW (Schalter OLD | NEW, Julia 29.11) ===== */
-.vsw{position:fixed;right:10px;top:66px;z-index:60;display:inline-flex;border:1.5px solid #2A1D17;border-radius:999px;overflow:hidden;background:#FBF3E4;box-shadow:2px 2px 0 rgba(0,0,0,.35);font-family:var(--f-t)}
-.vsw button{all:unset;cursor:pointer;font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:4px 10px;color:#2A1D17}
-.vsw button[aria-pressed="true"]{background:#2A1D17;color:#FBF3E4}
 .nu{display:none!important}
 html.neu .nu{display:block!important}
 html.neu .nu.nu-flex{display:flex!important}
 html.neu .nu.nu-in{display:inline-flex!important}
 html.neu .nu.nu-grid{display:grid!important}
+html.neu .nu[hidden]{display:none!important}
 /* 1 Bild zur Karte */
 html.neu .sheet{--bildw:30%}
 html.neu .mbild{position:absolute;right:34px;top:96px;width:var(--bildw);max-width:330px;pointer-events:none}
@@ -640,7 +638,6 @@ html.neu .chili{display:inline-flex}
 <mask id="logo-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1020" height="700" style="mask-type:alpha"><use href="#logo-g"/></mask>
 <g id="logo-g"><use href="#logo-w"/></g>
 </defs></svg>
-<div class="vsw" role="group" aria-label="Variante OLD oder NEW"><button type="button" data-v="old" aria-pressed="true">OLD</button><button type="button" data-v="new" aria-pressed="false">NEW</button></div>
 <div class="hinweis" id="hinweis" role="note"><p data-i18n="hinweis">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</p></div>
 <script>document.documentElement.style.setProperty('--nh',document.getElementById('hinweis').offsetHeight+'px')</script>
 <header class="top">
@@ -1207,12 +1204,7 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
 
   // ===== NEW: Schalter und neue Teile (nur wenn html.neu) =====
   (function(){
-    var qs=/[?&]neu\b/.test(location.search), st=null; try{st=localStorage.getItem('yil-v')}catch(e){}
-    function setV(v,save){root.classList.toggle('neu',v==='new');[].forEach.call(document.querySelectorAll('.vsw button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});
-      if(save){try{localStorage.setItem('yil-v',v)}catch(e){} try{var u=new URL(location.href);if(v==='new')u.searchParams.set('neu','');else u.searchParams.delete('neu');history.replaceState(null,'',u.toString().replace('neu=','neu'))}catch(e){}}
-      window.dispatchEvent(new Event('resize'));}
-    setV(qs||st==='new'?'new':'old',false);
-    [].forEach.call(document.querySelectorAll('.vsw button'),function(b){b.addEventListener('click',function(){setV(b.dataset.v,true)})});
+    root.classList.add('neu');
     // 1 Bild zur Karte folgt dem Reiter
     var imgs=[].slice.call(document.querySelectorAll('.mbild img'));
     $('mtabs').addEventListener('click',function(e){var t=e.target.closest('.mtab');if(!t)return;imgs.forEach(function(im){im.classList.toggle('on',im.dataset.t===t.dataset.tab)})});
