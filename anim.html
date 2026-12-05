@@ -635,7 +635,7 @@ html.neu .chili{display:inline-flex}
 #annu button{border:2px solid #2A1D17;background:transparent;color:#2A1D17;border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer}
 #annu button[aria-pressed="true"]{background:#2A1D17;color:#FFD66B}
 @media (max-width:900px){#annu{right:auto;left:50%;top:12px;transform:translateX(-50%)}}
-@media (max-width:620px){#annu{top:10px;gap:6px;padding:6px 7px 6px 13px;font-size:14px}#annu button{padding:9px 13px}}
+@media (max-width:620px){#annu{top:10px;gap:6px;padding:6px 7px 6px 13px;font-size:14px}#annu button{padding:9px 12px}}
 @media (orientation:landscape) and (max-height:520px){#annu{left:auto;right:4%;transform:none;top:auto;bottom:6px;gap:6px;padding:4px 5px 4px 11px;font-size:13px}#annu button{padding:7px 11px}}</style>
 </head>
 <body>
@@ -683,7 +683,7 @@ html.neu .chili{display:inline-flex}
     </div>
   </div>
   <div class="stage" id="stage">
-    <div id="annu" role="group" aria-label="Анимация"><span>Анимация:</span><button type="button" data-v="_neu" aria-pressed="true">Новая</button><button type="button" data-v="" aria-pressed="false">Старая</button></div>
+    <div id="annu" role="group" aria-label="Анимация"><span>Анимация:</span><button type="button" data-v="_v1" aria-pressed="false">1</button><button type="button" data-v="_v2" aria-pressed="false">2</button><button type="button" data-v="_v3" aria-pressed="true">3</button><button type="button" data-v="" aria-pressed="false">Старая</button></div>
     <div class="vwrap"><video id="brotVideo" muted playsinline preload="none" disablepictureinpicture aria-label="Frisches, knuspriges Brot, gefüllt mit Döner" data-i18n-aria="valt"></video></div>
     <div class="tag"><span class="tr" data-i18n="warm1">Knusprig</span><span class="gl" data-i18n="warm">so loben es die Gäste</span></div>
   </div>
@@ -1035,8 +1035,8 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
   function finish(){ if(done) return; done=true; root.classList.add('baked'); }
   setTimeout(function(){root.classList.add('ready')},reduce?0:900);
   var small=window.matchMedia('(max-width:620px)').matches&&!window.matchMedia('(orientation:landscape) and (max-height:520px)').matches;
-  var stamm='video/brot_'+(small?'hoch':'quer'),base=stamm+'_neu';
-  var VER='?v=16';   // bei jedem neuen Film hochzählen, sonst zeigt der Browser den alten aus dem Zwischenspeicher
+  var stamm='video/brot_'+(small?'hoch':'quer'),base=stamm+'_v3';
+  var VER='?v=17';   // bei jedem neuen Film hochzählen, sonst zeigt der Browser den alten aus dem Zwischenspeicher
   vid.poster=base+'.jpg'+VER;
   var conn=navigator.connection||{},save=!!conn.saveData;
   // Переключатель для показа: новая / старая анимация (каждое нажатие играет фильм сначала)
